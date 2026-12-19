@@ -1,0 +1,41 @@
+UniversalBootAnimationChanger
+Copyright (C) 2026 pegioos
+
+This program is free software under the GNU General Public License, version 3 or later.
+See LICENSE for the full text.
+
+Third-party code and components
+-------------------------------
+
+1. BootStudio (GPL-3.0)
+   Copyright (C) gauthier1024, https://github.com/gauthier1024/BootStudio
+   This project is a fork of BootStudio. The systemless module approach (bind mounts from
+   a generated service.sh), the boot animation parser and the MP4 to bootanimation pipeline
+   (ffmpeg frames -> desc.txt -> STORED zip) originate from BootStudio and have been
+   modified and extended here. Source changes are distributed under GPL-3.0 as well.
+
+2. FFmpeg (app/src/main/assets/ffmpeg-bin, LGPL-2.1-or-later)
+   The bundled binary is an FFmpeg build for arm64 (Android). It was built from FFmpeg source
+   with these configure options (no --enable-gpl or --enable-nonfree):
+     --enable-static --disable-shared --disable-doc --disable-debug --disable-network
+     --disable-autodetect --disable-everything --enable-ffmpeg --enable-avcodec
+     --enable-avformat --enable-avutil --enable-swscale --enable-avfilter
+     --enable-swresample --enable-zlib --enable-encoder=png --enable-muxer=image2
+     --enable-protocol=file --enable-filter=scale,fps
+     (decoders, demuxers, and the remaining options as listed by `ffmpeg -buildconf`)
+   FFmpeg source code: https://ffmpeg.org/download.html
+   Corresponding source for this binary is available from the FFmpeg project at the version
+   printed by `ffmpeg -version`. Its license is shown by `ffmpeg -buildconf`.
+
+3. zlib (system library, not bundled)
+   The FFmpeg binary links to libz.so.1. The app uses the zlib library already on the device,
+   or a libz.so.1 placed next to ffmpeg-bin by the builder. zlib is under the zlib license.
+
+4. Android, Jetpack Compose, Material 3 and Material Icons
+   Apache License 2.0, copyright The Android Open Source Project and contributors.
+   Dependencies are downloaded from Google and Maven Central during the build.
+
+Trademarks
+----------
+Android and Google Play are trademarks of Google LLC. Magisk, KernelSU and other root
+managers are the property of their respective owners. This project is not affiliated with them.

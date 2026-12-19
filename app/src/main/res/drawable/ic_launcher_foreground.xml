@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Boot spinner: eight dots fading around the ring -->
+    <path android:fillColor="#B9A8FF" android:fillAlpha="1.0" android:pathData="M49.40,24.00 a4.60,4.60 0 1,0 9.20,0 a4.60,4.60 0 1,0 -9.20,0 Z" />
+    <path android:fillColor="#B9A8FF" android:fillAlpha="0.9" android:pathData="M70.61,32.79 a4.60,4.60 0 1,0 9.20,0 a4.60,4.60 0 1,0 -9.20,0 Z" />
+    <path android:fillColor="#B9A8FF" android:fillAlpha="0.78" android:pathData="M79.40,54.00 a4.60,4.60 0 1,0 9.20,0 a4.60,4.60 0 1,0 -9.20,0 Z" />
+    <path android:fillColor="#B9A8FF" android:fillAlpha="0.66" android:pathData="M70.61,75.21 a4.60,4.60 0 1,0 9.20,0 a4.60,4.60 0 1,0 -9.20,0 Z" />
+    <path android:fillColor="#B9A8FF" android:fillAlpha="0.54" android:pathData="M49.40,84.00 a4.60,4.60 0 1,0 9.20,0 a4.60,4.60 0 1,0 -9.20,0 Z" />
+    <path android:fillColor="#B9A8FF" android:fillAlpha="0.42" android:pathData="M28.19,75.21 a4.60,4.60 0 1,0 9.20,0 a4.60,4.60 0 1,0 -9.20,0 Z" />
+    <path android:fillColor="#B9A8FF" android:fillAlpha="0.3" android:pathData="M19.40,54.00 a4.60,4.60 0 1,0 9.20,0 a4.60,4.60 0 1,0 -9.20,0 Z" />
+    <path android:fillColor="#B9A8FF" android:fillAlpha="0.2" android:pathData="M28.19,32.79 a4.60,4.60 0 1,0 9.20,0 a4.60,4.60 0 1,0 -9.20,0 Z" />
+    <!-- Play triangle, the centre of the boot animation -->
+    <path android:fillColor="#FFFFFF" android:pathData="M48,42 L48,66 L69,54 Z" />
+</vector>
