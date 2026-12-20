@@ -21,7 +21,6 @@ package com.universalbootanimationchanger.media
 
 import android.content.Context
 import android.net.Uri
-import android.system.Os
 import com.universalbootanimationchanger.boot.Library
 import com.universalbootanimationchanger.root.Shell
 import java.io.File
@@ -59,21 +58,23 @@ object Mp4Converter {
     }
 
     /**
-     * The ffmpeg build depends on libz.so.1, which Android does not ship under that name.
-     * Use a libz.so.1 from the assets if present, otherwise link to the system zlib.
+     * FFmpeg loads libz.so from its own folder. If the assets do not provide one, the app loads
+     * the zlib that Android already gives apps (System.loadLibrary), finds the file it came from,
+     * and copies it to filesDir/libz.so. No root needed for this step.
      */
     private fun ensureZlib(ctx: Context) {
-        val link = File(ctx.filesDir, "libz.so.1")
-        if (link.exists()) return
-        val system = listOf("/system/lib64/libz.so", "/apex/com.android.runtime/lib64/libz.so")
-            .firstOrNull { File(it).exists() } ?: return
+        val target = File(ctx.filesDir, "libz.so")
+        if (target.isFile) return
         try {
-            Os.symlink(system, link.absolutePath)
-        } catch (e: Exception) {
-            // A dangling link from an earlier run: remove it and try again once.
-            link.delete()
-            try { Os.symlink(system, link.absolutePath) } catch (e: Exception) { }
+            System.loadLibrary("z")
+        } catch (e: UnsatisfiedLinkError) {
+            error("Android did not provide zlib to this app: ${e.message}")
         }
+        val path = File("/proc/self/maps").readLines()
+            .map { it.substringAfterLast(' ') }
+            .firstOrNull { it.endsWith("/libz.so") || it.endsWith("/libz.so.1") }
+            ?: error("zlib is loaded, but its file location was not found")
+        File(path).copyTo(target, overwrite = true)
     }
 
     private fun installBinary(ctx: Context): File? = try {
@@ -85,7 +86,6 @@ object Mp4Converter {
             ctx.assets.list("")
                 ?.filter { it.startsWith("lib") && (it.endsWith(".so") || it.contains(".so.")) }
                 ?.forEach { syncAsset(ctx, it, File(ctx.filesDir, it)) }
-            ensureZlib(ctx)
             bin
         }
     } catch (e: Exception) {
@@ -112,6 +112,7 @@ object Mp4Converter {
         )
         // Runs as root like BootStudio does. The output is then chowned back to the app.
         val uid = ctx.applicationInfo.uid
+        ensureZlib(ctx)
         val cmd = "LD_LIBRARY_PATH=${Shell.quote(ctx.filesDir.absolutePath)} " +
             "${Shell.quote(bin.absolutePath)} ${args.joinToString(" ") { Shell.quote(it) }}; " +
             "chown -R $uid:$uid ${Shell.quote(work.absolutePath)}"

@@ -23,13 +23,16 @@ Third-party code and components
      --enable-swresample --enable-zlib --enable-encoder=png --enable-muxer=image2
      --enable-protocol=file --enable-filter=scale,fps
      (decoders, demuxers, and the remaining options as listed by `ffmpeg -buildconf`)
+   Modification: the bundled binary was patched after building, by changing the name of the
+   shared library it loads from "libz.so.1" to "libz.so" (same file size). This lets it use
+   the zlib that Android already provides. No other changes were made to the binary.
    FFmpeg source code: https://ffmpeg.org/download.html
    Corresponding source for this binary is available from the FFmpeg project at the version
    printed by `ffmpeg -version`. Its license is shown by `ffmpeg -buildconf`.
 
-3. zlib (system library, not bundled)
-   The FFmpeg binary links to libz.so.1. The app uses the zlib library already on the device,
-   or a libz.so.1 placed next to ffmpeg-bin by the builder. zlib is under the zlib license.
+3. zlib (provided by Android, not bundled)
+   The app loads the zlib library that Android provides to apps and copies it at runtime for the
+   FFmpeg binary. zlib is licensed under the zlib license, see https://zlib.net/zlib_license.html.
 
 4. Android, Jetpack Compose, Material 3 and Material Icons
    Apache License 2.0, copyright The Android Open Source Project and contributors.
